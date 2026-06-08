@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.log
+.DS_Store
+.tmp-*
+.env
+.env.*
+.feishu-codex/
+*.tgz
+.npmrc
+npm-debug.log*
+pnpm-debug.log*

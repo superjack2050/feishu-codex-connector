@@ -1,0 +1,93 @@
+{
+  "name": "feishu-codex-connector",
+  "version": "0.1.7",
+  "description": "Run OpenAI Codex from Feishu/Lark chat with rich cards, persistent events, and local workspace controls.",
+  "type": "module",
+  "packageManager": "pnpm@10.33.3",
+  "bin": {
+    "feishu-codex": "bin/feishu-codex.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "docs/ARCHITECTURE.md",
+    "docs/COMMAND_COMPLETION_SPEC.md",
+    "docs/FEATURE_PARITY_SPEC.md",
+    "docs/FEISHU_PERMISSIONS.md",
+    "docs/SPEC.md",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "ci:local": "pnpm test && pnpm typecheck && pnpm build",
+    "prepublishOnly": "pnpm ci:local"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.4.0",
+    "@larksuiteoapi/node-sdk": "^1.66.1",
+    "@openai/codex-sdk": "^0.137.0",
+    "commander": "^14.0.2",
+    "cross-spawn": "^7.0.6",
+    "proper-lockfile": "^4.1.2",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^24.10.1",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/qrcode": "^1.5.6",
+    "@types/qrcode-terminal": "^0.12.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  },
+  "pnpm": {
+    "overrides": {
+      "axios": "^1.17.0"
+    }
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "keywords": [
+    "feishu",
+    "lark",
+    "feishu-bot",
+    "lark-bot",
+    "openai",
+    "codex",
+    "openai-codex",
+    "codex-cli",
+    "ai-coding-agent",
+    "connector",
+    "bridge",
+    "bot",
+    "personal-agent",
+    "workspace"
+  ],
+  "author": "jack.xie <nobodyjack2050@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/superjack2050/feishu-codex-connector.git"
+  },
+  "homepage": "https://github.com/superjack2050/feishu-codex-connector#readme",
+  "bugs": {
+    "url": "https://github.com/superjack2050/feishu-codex-connector/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
